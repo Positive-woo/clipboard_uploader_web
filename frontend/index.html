@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeFinder | Clipboard</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <p class="eyebrow">Clipboard Uploader</p>
+            <h1>Devices on This Network</h1>
+            <p class="subtitle">각 휴대폰에서 들어온 클립보드 텍스트를 기기별 채팅 형태로 확인합니다.</p>
+        </header>
+
+        <section class="toolbar">
+            <div>
+                <strong>Server</strong>
+                <span id="server-status">Connecting...</span>
+            </div>
+            <div>
+                <strong>Last Refresh</strong>
+                <span id="last-refresh">-</span>
+            </div>
+            <div class="toolbar-actions">
+                <button id="reset-button" class="reset-button" type="button">Reset</button>
+            </div>
+        </section>
+
+        <section id="device-grid" class="device-grid"></section>
+    </main>
+
+    <template id="device-template">
+        <section class="device-card">
+            <label class="alias-field">
+                <span>Alias</span>
+                <input class="alias-input" type="text" placeholder="별칭 입력">
+            </label>
+            <article class="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <header class="phone-header">
+                        <div>
+                            <p class="phone-label">Device</p>
+                            <h2 class="device-alias"></h2>
+                            <p class="device-id"></p>
+                        </div>
+                        <span class="device-trigger"></span>
+                    </header>
+                    <div class="messages"></div>
+                </div>
+            </article>
+        </section>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
